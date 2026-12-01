@@ -1,0 +1,73 @@
+<!--
+  แม่แบบหน้าสรุปผู้บริหาร: "การ์ดตัวชี้วัด"
+  - การ์ดละ 1 ตัวชี้วัด: ผลงาน, เป้าหมาย ณ วันที่ข้อมูล, แถบความก้าวหน้า, จำนวนพื้นที่ที่ถึงเป้า
+  - คลิกการ์ด → หน้าแผนที่รายอำเภอ / รายจังหวัดของตัวชี้วัดนั้น
+  แก้ไขได้อิสระ (HTML / CSS / JavaScript) — ดูคำอธิบาย EXEC ใน README.md ในโฟลเดอร์เดียวกัน
+-->
+<style>
+.xc{--ok:#2f8a4a;--near:#d08a12;--bad:#c0504d;--na:#94a3b8;--ink:#1e2a4a;font-size:14px;color:var(--ink)}
+.xc-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin:0 0 14px}
+.xc-head h2{margin:0;font-size:22px}.xc-head .sub{color:#64748b;font-size:13px}
+.xc-head select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1}
+.xc-sum{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.xc-sum div{background:#fff;border:1px solid #e3e8f0;border-radius:12px;padding:8px 14px;min-width:96px}
+.xc-sum small{display:block;color:#64748b;font-size:12px}.xc-sum b{font-size:24px}
+.xc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.xc-card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:14px 16px 12px;cursor:pointer;border-top:5px solid var(--c);
+  box-shadow:0 1px 2px rgba(30,42,74,.05),0 8px 20px rgba(30,42,74,.06);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:8px}
+.xc-card:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(30,42,74,.08),0 14px 30px rgba(30,42,74,.10)}
+.xc-name{font-weight:600;line-height:1.35;min-height:2.7em}
+.xc-row{display:flex;align-items:baseline;gap:8px}
+.xc-val{font-size:34px;font-weight:700;color:var(--c);line-height:1}.xc-val small{font-size:15px;font-weight:600}
+.xc-pill{margin-left:auto;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--c);color:#fff;white-space:nowrap}
+.xc-bar{position:relative;height:10px;background:#eef2f7;border-radius:6px}
+.xc-bar span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--c)}
+.xc-bar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.xc-tg{font-size:12px;color:#475569;line-height:1.5}
+.xc-ar{display:flex;flex-wrap:wrap;gap:3px}.xc-ar i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.xc-foot{display:flex;justify-content:space-between;font-size:12px;color:#64748b}
+.xc-note{margin-top:14px;font-size:12px;color:#64748b;line-height:1.6}
+@media (max-width:600px){.xc-val{font-size:28px}.xc-sum{margin-left:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.xc-sum div{min-width:0;padding:6px 8px}.xc-sum small{font-size:10px}.xc-sum b{font-size:20px}}
+</style>
+<div class="xc">
+  <div class="xc-head">
+    <div><h2 id="xcTitle"></h2><div class="sub" id="xcSub"></div></div>
+    <div class="xc-sum" id="xcSum"></div>
+  </div>
+  <div class="xc-grid" id="xcGrid">กำลังโหลด…</div>
+  <div class="xc-note" id="xcNote"></div>
+</div>
+<script>
+const C = { ok: 'var(--ok)', near: 'var(--near)', bad: 'var(--bad)', nt: 'var(--na)', na: 'var(--na)' };
+const LABEL = { ok: 'ถึงเป้า', near: 'ใกล้เป้า', bad: 'ควรได้รับการสนับสนุน', nt: 'ยังไม่กำหนดเป้า', na: 'ไม่มีข้อมูล' };
+// ใกล้เป้า = ผลงานได้อย่างน้อย 90% ของเป้า (ปรับได้)
+const level = k => k.status !== 'bad' ? k.status : (k.ratio != null && k.ratio >= 0.9 ? 'near' : 'bad');
+
+const kpis = await EXEC.kpis();
+document.getElementById('xcTitle').textContent = EXEC.title + ' · ' + EXEC.place;
+const asof = kpis.map(k => k.asof).filter(Boolean).sort().pop();
+document.getElementById('xcSub').textContent = 'ผลงานปีงบประมาณ ' + EXEC.year + (asof ? ' · ข้อมูล HDC ณ ' + EXEC.thDate(asof) : '');
+
+const n = s => kpis.filter(k => level(k) === s).length;
+document.getElementById('xcSum').innerHTML = [['ok', 'ถึงเป้า'], ['near', 'ใกล้เป้า'], ['bad', 'ควรได้รับการสนับสนุน'], ['na', 'ยังไม่มีข้อมูล']]
+  .map(([s, t]) => `<div><small>${t}</small><b style="color:${C[s]}">${s === 'na' ? n('na') + n('nt') : n(s)}</b></div>`).join('');
+
+document.getElementById('xcGrid').innerHTML = kpis.map(k => {
+  const lv = level(k), t = k.target, mx = Math.max(100, t?.value || 0, k.value || 0);
+  const tgText = !t ? 'ยังไม่กำหนดเป้าหมาย'
+    : t.dated ? `เป้า ณ ${t.asofText}: <b>${k.lowerBetter ? '≤ ' : ''}${t.value}</b> · ไตรมาส ${t.quarter} ${t.quarterTarget} · ทั้งปี ${t.annual}`
+    : `เป้าหมาย: <b>${k.lowerBetter ? '≤ ' : ''}${t.value}</b>`;
+  return `<div class="xc-card" style="--c:${C[lv]}" data-api="${EXEC.esc(k.api)}" title="${EXEC.esc(k.full || k.name)}">
+    <div class="xc-name">${EXEC.esc(k.name)}</div>
+    <div class="xc-row"><div class="xc-val">${k.value == null ? '—' : k.value.toFixed(1)}<small>${k.value == null ? '' : '%'}</small></div><span class="xc-pill">${LABEL[lv]}</span></div>
+    <div class="xc-bar">${k.value == null ? '' : `<span style="width:${Math.min(100, k.value / mx * 100)}%"></span>`}${t ? `<em style="left:${t.value / mx * 100}%"></em>` : ''}</div>
+    <div class="xc-tg">${tgText}${k.lowerBetter ? ' · ค่ายิ่งน้อยยิ่งดี' : ''}</div>
+    <div class="xc-ar">${k.areas.map(a => `<i style="background:${EXEC.colors.mark[a.status]}" title="${EXEC.esc(a.name)}: ${a.value ?? '—'}"></i>`).join('')}</div>
+    <div class="xc-foot"><span>${EXEC.areaWord}ถึงเป้า ${t ? k.nOk + ' / ' + k.nAreas : '—'}</span><span>${k.num == null ? '' : EXEC.fmt(k.num) + ' / ' + EXEC.fmt(k.den)}</span></div>
+  </div>`;
+}).join('') || '<div>ยังไม่ได้เลือกตัวชี้วัด</div>';
+document.querySelectorAll('.xc-card').forEach(c => c.onclick = () => EXEC.open(c.dataset.api));
+
+document.getElementById('xcNote').innerHTML = 'คลิกการ์ดเพื่อดูแผนที่ราย' + EXEC.areaWord +
+  ' · ปีที่ยังไม่สิ้นสุด: เป้าหมายคิดตามสัดส่วนวัน ณ วันที่ประมวลผลข้อมูล HDC จากเป้าหมายรายไตรมาส · ใกล้เป้า = ผลงานอย่างน้อย 90% ของเป้า';
+</script>

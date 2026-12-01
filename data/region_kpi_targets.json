@@ -1,0 +1,20 @@
+{
+ "years": {
+  "2570": {
+   "x_dental_access_visit": 55.0
+  }
+ },
+ "kpis": [
+  "s_kpi_dental1",
+  "x_dental_access_visit",
+  "s_kpi_dental20",
+  "s_kpi_dental24",
+  "s_kpi_dental25",
+  "s_kpi_dental27",
+  "s_kpi_dental28",
+  "s_kpi_dental33",
+  "s_kpi_dental32",
+  "s_kpi_dental46"
+ ],
+ "updated": ""
+}
