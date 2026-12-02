@@ -1,0 +1,57 @@
+/* ===================================================================
+   custom.css — ปรับสี / หน้าตา Dashboard ของหน่วยงานเอง
+   -------------------------------------------------------------------
+   • ไฟล์นี้โหลดหลังสุด ค่าที่เขียนที่นี่จะทับค่าเดิมของ dashboard.html
+   • ไฟล์อัปเดตโปรแกรม (hdc_kit_update_*.zip) ไม่แตะไฟล์นี้ — ปรับแล้วไม่หายเมื่ออัปเดต
+   • ห้ามแก้สีใน dashboard.html โดยตรง (จะถูกทับเมื่ออัปเดต) — แก้ที่นี่ที่เดียว
+   • ดูผล: บันทึกไฟล์ แล้วกด Ctrl+F5 ในหน้า Dashboard (ไม่ต้องปิด run.bat)
+   • เว็บที่เผยแพร่: ส่งออกเว็บใหม่ แล้ว deploy อีกครั้ง (ไฟล์นี้ถูกคัดลอกไปด้วย)
+   • ลบ /* และ */ ออกจากตัวอย่างที่ต้องการใช้ แล้วเปลี่ยนรหัสสี
+   =================================================================== */
+
+/* ---------- 1) Dashboard บนเครื่อง (localhost) ---------- */
+/*
+body.ui2{
+  --accent:#e8604c;        สีเน้น: ปุ่ม เมนูที่เลือก ตัวเลขขั้นตอน
+  --accent2:#ffb020;       สีรอง: จุดเน้นในไอคอน
+  --icon-accent:#ffb020;   สีที่สองของไอคอน IconSaga (มักเท่ากับ --accent2)
+  --navy:#1b2440;          พื้นแถบเมนูซ้าย
+  --bg:#f4f5f8;            พื้นหลังทั้งหน้า
+  --ink:#1e2a4a;           สีตัวอักษรหลัก
+  --radius:18px;           ความโค้งมุมการ์ด
+}
+body.ui2 .top{             แถบหัวหน้า (ชื่อ Dashboard)
+  background:linear-gradient(120deg,#1e2a4a,#2b3a66);
+}
+*/
+
+body.ui2:not([class*="site-"]){
+  --accent:#16734a;
+  --navy:#123c2b;
+  --head1:#123c2b;
+  --head2:#165238;
+  --head3:#16734a;
+}
+
+/* ---------- 2) เว็บที่เผยแพร่ แต่ละชุดมีสีของตัวเอง ---------- */
+/*
+body.site-public{--navy:#0d3b3e;--accent:#14a39a;--accent2:#ffc857;--icon-accent:#ffc857}
+body.ui2.site-public .top{background:linear-gradient(120deg,#0d4a4c,#16807a)}
+
+body.site-internal{--navy:#22262f;--accent:#e0564a}
+body.ui2.site-internal .top{background:linear-gradient(120deg,#2a2f3a,#434a5a)}
+
+body.site-kpi_prov{--navy:#3a230c;--accent:#e08a1e}
+body.ui2.site-kpi_prov .top{background:linear-gradient(120deg,#5b330c,#9a5a14)}
+
+body.site-kpi_region{--navy:#221a47;--accent:#8b6cf0}
+body.ui2.site-kpi_region .top{background:linear-gradient(120deg,#2b2160,#4a3596)}
+*/
+
+/* ---------- 3) ตัวอักษร ---------- */
+/*
+body{--font:"Sarabun","Leelawadee UI",sans-serif}
+*/
+
+/* หมายเหตุ: สีแผนที่ใช้ "ชุดสีแผนที่" ในโปรแกรม (ไม่ได้มาจากไฟล์นี้)
+   หน้าสรุปผู้บริหาร (exec) แก้ที่ static/exec/<ชื่อ>.html */
