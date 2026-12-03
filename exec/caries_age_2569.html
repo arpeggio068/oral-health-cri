@@ -1,15 +1,71 @@
 <style>
-.caries-age { max-width: 920px; margin: 0 auto; padding: 20px; }
-.caries-age h2 { margin: 0 0 8px; }
-.caries-age .ca-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
-.caries-age select { max-width: 100%; padding: 6px 8px; }
-.caries-age table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-.caries-age th, .caries-age td { padding: 8px; border-bottom: 1px solid #dbe4e0; text-align: right; }
-.caries-age th:first-child, .caries-age td:first-child { text-align: left; }
+#main:has(> .exec-root > #cariesAge2569) > .exec-tm { display: none; }
+#cariesAge2569 {
+  --ca-line: var(--line, #e2e8f0);
+  --ca-accent: var(--accent, #315590);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  color: var(--ink, #1e2a4a);
+}
+#cariesAge2569 h2 { margin: 0; font-size: clamp(17px, 2.2vw, 22px); line-height: 1.35; }
+#cariesAge2569 .ca-meta, #cariesAge2569 .ca-note {
+  color: var(--muted, #64748b);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#cariesAge2569 .ca-meta { margin: 3px 0 0; }
+#cariesAge2569 .ca-filters { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 10px 0 12px; }
+#cariesAge2569 .ca-filters label { display: flex; align-items: center; gap: 7px; max-width: 100%; font-size: 13px; }
+#cariesAge2569 select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 9px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--ca-line);
+  border-radius: 8px;
+}
+#cariesAge2569 select:disabled { color: var(--muted, #64748b); background: #f4f6fa; }
+#cariesAge2569 .ca-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+#cariesAge2569 .ca-chart, #cariesAge2569 .ca-table {
+  min-width: 0;
+  border: 1px solid var(--ca-line);
+  border-radius: 12px;
+}
+#cariesAge2569 .ca-chart { padding: 8px; text-align: center; }
+#cariesAge2569 .ca-chart svg { display: block; width: 100%; height: clamp(160px, 26vh, 228px); }
+#cariesAge2569 .ca-table { overflow: hidden; }
+#cariesAge2569 table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13px; }
+#cariesAge2569 th, #cariesAge2569 td { padding: 6px 10px; text-align: right; font-variant-numeric: tabular-nums; }
+#cariesAge2569 th:first-child { text-align: left; }
+#cariesAge2569 thead { background: #f0f4fa; }
+#cariesAge2569 tbody tr { border-top: 1px solid var(--ca-line); }
+#cariesAge2569 tbody tr:last-child { background: #f0f4fa; font-weight: 700; }
+#cariesAge2569 .ca-note { margin: 10px 0 0; }
+@media (max-width: 920px) {
+  #cariesAge2569 .ca-content { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #cariesAge2569 .ca-chart svg { height: auto; aspect-ratio: 400 / 190; max-height: 205px; }
+}
+@media (max-width: 480px) {
+  #cariesAge2569 { padding: 10px 11px; }
+  #cariesAge2569 .ca-filters { display: grid; grid-template-columns: 1fr; gap: 5px; margin: 8px 0; }
+  #cariesAge2569 .ca-filters label { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); }
+  #cariesAge2569 select { width: 100%; min-height: 34px; }
+  #cariesAge2569 .ca-chart { padding: 5px; }
+  #cariesAge2569 .ca-note { margin-top: 6px; }
+  #cariesAge2569 th, #cariesAge2569 td { padding: 5px 6px; font-size: 12px; }
+}
 </style>
 <section class="sec caries-age" id="cariesAge2569">
   <h2>ร้อยละเด็กที่พบฟันแท้ผุ แยกตามช่วงอายุ</h2>
-  <p>ปีงบประมาณ 2569 · อายุเต็มปี ณ 1 เมษายน 2569</p>
+  <p class="ca-meta">ปีงบประมาณ 2569 · อายุเต็มปี ณ 1 เมษายน 2569</p>
   <div class="ca-filters">
     <label>พื้นที่
       <select data-field="province">
@@ -20,12 +76,16 @@
     </label>
     <label>อำเภอ <select data-field="district"></select></label>
   </div>
-  <div data-field="chart"></div>
+  <div class="ca-content">
+    <div class="ca-chart" data-field="chart"></div>
+    <div class="ca-table">
   <table>
     <thead><tr><th>ช่วงอายุ</th><th>พบฟันแท้ผุ</th><th>เด็กที่เข้าเกณฑ์</th><th>ร้อยละ</th></tr></thead>
     <tbody data-field="table"></tbody>
   </table>
-  <p>กลุ่ม 12 ปีรวมอายุที่คำนวณได้ 13 ปี ตัวหารคือเด็กที่มีฟันแท้หลังคัดข้อมูลผิดเงื่อนไข</p>
+    </div>
+  </div>
+  <p class="ca-note">กลุ่ม 12 ปีรวมอายุที่คำนวณได้ 13 ปี ตัวหารคือเด็กที่มีฟันแท้หลังคัดข้อมูลผิดเงื่อนไข</p>
 </section>
 <script>
 // ยอดสรุปเท่านั้น แต่ละแถวคือ [รหัสอำเภอ, อายุเต็มปี, ตัวหาร, ตัวตั้ง]
@@ -71,9 +131,11 @@ function renderChart() {
     ? '<p>ไม่มีข้อมูลในพื้นที่ที่เลือก</p>'
     : EXEC.chart.bar({
         labels: groups.map(group => group.label),
-        series: [{ name: 'พบฟันแท้ผุ', values, color: '#16734a' }],
+        series: [{ name: 'พบฟันแท้ผุ', values, color: 'var(--ca-accent)' }],
         unit: '%',
         digits: 2,
+        width: 400,
+        height: 190,
       });
 
   const total = sums.reduce((acc, item) => ({
